@@ -42,8 +42,10 @@ def imagenes_de_pagina(page, doc, outdir: Path):
     - 'mime': mime type
     """
     imgs = []
-    for (xref, _, _, _, _, _, _, _) in page.get_images(full=True):
+    for img_info in page.get_images(full=True):
         try:
+            # El primer elemento siempre es el xref (referencia de imagen)
+            xref = img_info[0]
             img = doc.extract_image(xref)
             ext = img["ext"]  # e.g. 'png', 'jpeg'
             mime = f"image/{'jpeg' if ext.lower() in ['jpg', 'jpeg'] else ext.lower()}"
